@@ -1,0 +1,19 @@
+Actual Subject,Predicted Subject,Misclassified Articles
+Chemistry,Physics,15
+Mathematics,Computer Science,14
+Physics,Chemistry,13
+Computer Science,Mathematics,11
+Chemistry,Biology,10
+Biology,Chemistry,10
+Physics,Mathematics,10
+Mathematics,Physics,6
+Biology,Mathematics,3
+Physics,Biology,3
+Biology,Physics,2
+Mathematics,Chemistry,2
+Chemistry,Computer Science,2
+Computer Science,Physics,2
+Computer Science,Biology,1
+Chemistry,Mathematics,1
+Mathematics,Biology,1
+Physics,Computer Science,1

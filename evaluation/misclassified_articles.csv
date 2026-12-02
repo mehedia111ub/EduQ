@@ -1,0 +1,108 @@
+page_id,title,Actual Subject,source_url,Predicted Subject,Correct Prediction
+2195020,Resultant,Computer Science,https://en.wikipedia.org/wiki/Resultant,Mathematics,False
+2352910,Solar cell,Chemistry,https://en.wikipedia.org/wiki/Solar_cell,Physics,False
+40158142,Nonlinear system identification,Mathematics,https://en.wikipedia.org/wiki/Nonlinear_system_identification,Computer Science,False
+5314955,Body capacitance,Biology,https://en.wikipedia.org/wiki/Body_capacitance,Physics,False
+64345797,Black box model of power converter,Mathematics,https://en.wikipedia.org/wiki/Black_box_model_of_power_converter,Physics,False
+7794,Crystallography,Physics,https://en.wikipedia.org/wiki/Crystallography,Chemistry,False
+60373549,Phase separation,Physics,https://en.wikipedia.org/wiki/Phase_separation,Chemistry,False
+17052696,History of Solar System formation and evolution hypotheses,Physics,https://en.wikipedia.org/wiki/History_of_Solar_System_formation_and_evolution_hypotheses,Mathematics,False
+4601032,Shore durometer,Physics,https://en.wikipedia.org/wiki/Shore_durometer,Chemistry,False
+6419756,Petrophysics,Physics,https://en.wikipedia.org/wiki/Petrophysics,Chemistry,False
+59545,Sagrada Família,Mathematics,https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia,Computer Science,False
+32640,Vector calculus,Physics,https://en.wikipedia.org/wiki/Vector_calculus,Mathematics,False
+49660332,Analysis of similarities,Biology,https://en.wikipedia.org/wiki/Analysis_of_similarities,Mathematics,False
+434188,Bioremediation,Biology,https://en.wikipedia.org/wiki/Bioremediation,Chemistry,False
+53750726,Combinatorial mirror symmetry,Physics,https://en.wikipedia.org/wiki/Combinatorial_mirror_symmetry,Mathematics,False
+26459697,Light valve,Physics,https://en.wikipedia.org/wiki/Light_valve,Computer Science,False
+21706433,Very large-scale neighborhood search,Mathematics,https://en.wikipedia.org/wiki/Very_large-scale_neighborhood_search,Computer Science,False
+2903138,Formula game,Computer Science,https://en.wikipedia.org/wiki/Formula_game,Mathematics,False
+719534,Biological carbon fixation,Chemistry,https://en.wikipedia.org/wiki/Biological_carbon_fixation,Biology,False
+22231261,Sum of radicals,Computer Science,https://en.wikipedia.org/wiki/Sum_of_radicals,Mathematics,False
+26171620,Thure E. Cerling,Chemistry,https://en.wikipedia.org/wiki/Thure_E._Cerling,Biology,False
+43597028,Head-in-pillow defect,Chemistry,https://en.wikipedia.org/wiki/Head-in-pillow_defect,Physics,False
+24439531,Kronecker substitution,Computer Science,https://en.wikipedia.org/wiki/Kronecker_substitution,Mathematics,False
+13431536,Material point method,Mathematics,https://en.wikipedia.org/wiki/Material_point_method,Physics,False
+36595677,Andrews plot,Mathematics,https://en.wikipedia.org/wiki/Andrews_plot,Computer Science,False
+5599330,Sensitivity and specificity,Chemistry,https://en.wikipedia.org/wiki/Sensitivity_and_specificity,Biology,False
+1822395,Thermodynamic and kinetic reaction control,Physics,https://en.wikipedia.org/wiki/Thermodynamic_and_kinetic_reaction_control,Chemistry,False
+10205458,Seaport Centre,Biology,https://en.wikipedia.org/wiki/Seaport_Centre,Chemistry,False
+981225,Nocebo,Chemistry,https://en.wikipedia.org/wiki/Nocebo,Biology,False
+80078121,Mol*,Chemistry,https://en.wikipedia.org/wiki/Mol*,Computer Science,False
+17625628,Magic number (chemistry),Chemistry,https://en.wikipedia.org/wiki/Magic_number_(chemistry),Physics,False
+15559048,ÉLECTRE,Computer Science,https://en.wikipedia.org/wiki/%C3%89LECTRE,Mathematics,False
+25684865,Pore pressure gradient,Physics,https://en.wikipedia.org/wiki/Pore_pressure_gradient,Chemistry,False
+58415827,Shimansky equation,Chemistry,https://en.wikipedia.org/wiki/Shimansky_equation,Physics,False
+44106830,Chitra Dutta,Physics,https://en.wikipedia.org/wiki/Chitra_Dutta,Biology,False
+59444,Energy level,Chemistry,https://en.wikipedia.org/wiki/Energy_level,Physics,False
+67419030,Target 2035,Chemistry,https://en.wikipedia.org/wiki/Target_2035,Biology,False
+63699886,Knee of a curve,Computer Science,https://en.wikipedia.org/wiki/Knee_of_a_curve,Mathematics,False
+307552,Bio-based material,Chemistry,https://en.wikipedia.org/wiki/Bio-based_material,Biology,False
+71209771,Cobalt in biology,Biology,https://en.wikipedia.org/wiki/Cobalt_in_biology,Chemistry,False
+4907619,Truncated regression model,Mathematics,https://en.wikipedia.org/wiki/Truncated_regression_model,Computer Science,False
+3135197,Poromechanics,Physics,https://en.wikipedia.org/wiki/Poromechanics,Chemistry,False
+3147924,Photoexcitation,Chemistry,https://en.wikipedia.org/wiki/Photoexcitation,Physics,False
+663426,Quantum logic,Mathematics,https://en.wikipedia.org/wiki/Quantum_logic,Physics,False
+48769660,Kadison–Singer problem,Physics,https://en.wikipedia.org/wiki/Kadison%E2%80%93Singer_problem,Mathematics,False
+41101954,Anatomical terminology,Biology,https://en.wikipedia.org/wiki/Anatomical_terminology,Mathematics,False
+68035752,Arun Sharma (computer scientist),Computer Science,https://en.wikipedia.org/wiki/Arun_Sharma_(computer_scientist),Physics,False
+36234984,Holonomic basis,Physics,https://en.wikipedia.org/wiki/Holonomic_basis,Mathematics,False
+46440012,Ashanti Johnson,Physics,https://en.wikipedia.org/wiki/Ashanti_Johnson,Chemistry,False
+11647860,Spacetime diagram,Mathematics,https://en.wikipedia.org/wiki/Spacetime_diagram,Physics,False
+17056775,Software calculator,Mathematics,https://en.wikipedia.org/wiki/Software_calculator,Computer Science,False
+212098,Geometric primitive,Computer Science,https://en.wikipedia.org/wiki/Geometric_primitive,Mathematics,False
+8304736,RiskMetrics,Mathematics,https://en.wikipedia.org/wiki/RiskMetrics,Computer Science,False
+35215882,Isothermal microcalorimetry,Biology,https://en.wikipedia.org/wiki/Isothermal_microcalorimetry,Chemistry,False
+61481498,Perspective geological correlation,Mathematics,https://en.wikipedia.org/wiki/Perspective_geological_correlation,Chemistry,False
+34115448,Maximal information coefficient,Computer Science,https://en.wikipedia.org/wiki/Maximal_information_coefficient,Mathematics,False
+22800366,Cucurbitacin,Chemistry,https://en.wikipedia.org/wiki/Cucurbitacin,Biology,False
+54840,Eutrophication,Chemistry,https://en.wikipedia.org/wiki/Eutrophication,Biology,False
+16895496,Chebyshev center,Computer Science,https://en.wikipedia.org/wiki/Chebyshev_center,Mathematics,False
+2456044,Table of explosive detonation velocities,Chemistry,https://en.wikipedia.org/wiki/Table_of_explosive_detonation_velocities,Physics,False
+272065,Al-Kindi,Computer Science,https://en.wikipedia.org/wiki/Al-Kindi,Physics,False
+32370,Vector space,Physics,https://en.wikipedia.org/wiki/Vector_space,Mathematics,False
+25513182,Mobile membranes,Biology,https://en.wikipedia.org/wiki/Mobile_membranes,Mathematics,False
+3251420,Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen,Physics,https://en.wikipedia.org/wiki/%C3%9Cber_die_von_der_molekularkinetischen_Theorie_der_W%C3%A4rme_geforderte_Bewegung_von_in_ruhenden_Fl%C3%BCssigkeiten_suspendierten_Teilchen,Chemistry,False
+23959374,Multiangle light scattering,Chemistry,https://en.wikipedia.org/wiki/Multiangle_light_scattering,Physics,False
+45137198,Birds in a truck riddle,Physics,https://en.wikipedia.org/wiki/Birds_in_a_truck_riddle,Biology,False
+19930786,Berne Convention (1906),Chemistry,https://en.wikipedia.org/wiki/Berne_Convention_(1906),Physics,False
+43571557,Fragment (logic),Mathematics,https://en.wikipedia.org/wiki/Fragment_(logic),Computer Science,False
+11186496,Self-avoiding walk,Physics,https://en.wikipedia.org/wiki/Self-avoiding_walk,Mathematics,False
+1544912,Solid-state nuclear track detector,Physics,https://en.wikipedia.org/wiki/Solid-state_nuclear_track_detector,Chemistry,False
+164901,Post-translational modification,Biology,https://en.wikipedia.org/wiki/Post-translational_modification,Chemistry,False
+76478062,Knuth–Plass line-breaking algorithm,Mathematics,https://en.wikipedia.org/wiki/Knuth%E2%80%93Plass_line-breaking_algorithm,Computer Science,False
+78895170,DNA photoionization,Chemistry,https://en.wikipedia.org/wiki/DNA_photoionization,Physics,False
+44995795,AVT Statistical filtering algorithm,Mathematics,https://en.wikipedia.org/wiki/AVT_Statistical_filtering_algorithm,Computer Science,False
+538131,Lorenzo's oil,Biology,https://en.wikipedia.org/wiki/Lorenzo%27s_oil,Chemistry,False
+129618,Cyanobacteria,Chemistry,https://en.wikipedia.org/wiki/Cyanobacteria,Biology,False
+14231149,International Generic Sample Number,Chemistry,https://en.wikipedia.org/wiki/International_Generic_Sample_Number,Computer Science,False
+2155752,Citizen science,Computer Science,https://en.wikipedia.org/wiki/Citizen_science,Biology,False
+34939027,Pharmacometabolomics,Biology,https://en.wikipedia.org/wiki/Pharmacometabolomics,Chemistry,False
+84730026,Dry electrode process,Physics,https://en.wikipedia.org/wiki/Dry_electrode_process,Chemistry,False
+25110709,Nuclear magnetic resonance,Biology,https://en.wikipedia.org/wiki/Nuclear_magnetic_resonance,Physics,False
+46275516,PVSRIPO,Biology,https://en.wikipedia.org/wiki/PVSRIPO,Chemistry,False
+31947931,Problem book,Physics,https://en.wikipedia.org/wiki/Problem_book,Mathematics,False
+48751704,Passing–Bablok regression,Chemistry,https://en.wikipedia.org/wiki/Passing%E2%80%93Bablok_regression,Mathematics,False
+4902017,Parametric oscillator,Mathematics,https://en.wikipedia.org/wiki/Parametric_oscillator,Physics,False
+1987293,Contact angle,Physics,https://en.wikipedia.org/wiki/Contact_angle,Chemistry,False
+2866340,Equipotential,Physics,https://en.wikipedia.org/wiki/Equipotential,Mathematics,False
+31595206,Hexaferrum,Chemistry,https://en.wikipedia.org/wiki/Hexaferrum,Physics,False
+14488117,Electromechanical film,Chemistry,https://en.wikipedia.org/wiki/Electromechanical_film,Physics,False
+5599414,Heteroduplex analysis,Chemistry,https://en.wikipedia.org/wiki/Heteroduplex_analysis,Biology,False
+4682019,Computational chemical methods in solid-state physics,Mathematics,https://en.wikipedia.org/wiki/Computational_chemical_methods_in_solid-state_physics,Chemistry,False
+10324687,Geometric median,Computer Science,https://en.wikipedia.org/wiki/Geometric_median,Mathematics,False
+2393975,Yang–Mills existence and mass gap,Mathematics,https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap,Physics,False
+48172434,Specialty drugs in the United States,Biology,https://en.wikipedia.org/wiki/Specialty_drugs_in_the_United_States,Chemistry,False
+1348989,Numbers (TV series),Mathematics,https://en.wikipedia.org/wiki/Numbers_(TV_series),Computer Science,False
+52564,Partial differential equation,Physics,https://en.wikipedia.org/wiki/Partial_differential_equation,Mathematics,False
+1762418,Potential energy surface,Physics,https://en.wikipedia.org/wiki/Potential_energy_surface,Chemistry,False
+7712754,Exclamation mark,Mathematics,https://en.wikipedia.org/wiki/Exclamation_mark,Computer Science,False
+37864,Nyquist–Shannon sampling theorem,Computer Science,https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem,Mathematics,False
+12322554,Spatial-numerical association of response codes,Mathematics,https://en.wikipedia.org/wiki/Spatial-numerical_association_of_response_codes,Computer Science,False
+6253522,Jeffrey Epstein,Physics,https://en.wikipedia.org/wiki/Jeffrey_Epstein,Biology,False
+34385670,Photoelectron photoion coincidence spectroscopy,Chemistry,https://en.wikipedia.org/wiki/Photoelectron_photoion_coincidence_spectroscopy,Physics,False
+10419626,Electrostatic deflection (molecular physics/nanotechnology),Chemistry,https://en.wikipedia.org/wiki/Electrostatic_deflection_(molecular_physics/nanotechnology),Physics,False
+14773,Information theory,Mathematics,https://en.wikipedia.org/wiki/Information_theory,Computer Science,False
+45642,Demography,Mathematics,https://en.wikipedia.org/wiki/Demography,Biology,False
+10435879,Electrostatic deflection (structural element),Chemistry,https://en.wikipedia.org/wiki/Electrostatic_deflection_(structural_element),Physics,False
+10931846,PEGylation,Biology,https://en.wikipedia.org/wiki/PEGylation,Chemistry,False
