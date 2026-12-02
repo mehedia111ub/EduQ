@@ -151,6 +151,38 @@ activemq-data/
 
 reports.txt
 
+
+# new one
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# IDE settings
+.vscode/
+
+# Temporary files
+temp/
+uploads/
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
 # Environments
 .env
 .envrc
