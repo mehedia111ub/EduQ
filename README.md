@@ -1,7 +1,6 @@
-# EduQ
-An AI-powered question generation tool built with Natural Language Processing (NLP). Automatically converts text, documents, and data into customizable multiple-choice, true/false, and open-ended questions for quizzes, assessments, and interactive learning.
-
 # 🎓 EduQ — AI-Powered Learning and Assessment
+
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://eduq-ai.streamlit.app/)
 
 EduQ is an AI-powered educational application that transforms uploaded learning materials into interactive multiple-choice assessments using Machine Learning, Retrieval-Augmented Generation (RAG) and Generative AI.
 
@@ -157,5 +156,18 @@ cd EduQ
 ```
 
 Install the required dependencies:
+
+
+## Deployment
+
+EduQ is deployed on Streamlit Community Cloud.
+
+- **Live Application:** [Launch EduQ](https://eduq-ai.streamlit.app/)
+- **Deployment Platform:** Streamlit Community Cloud
+- **Python Runtime:** Python 3.11
+- **GitHub Repository:** https://github.com/mehedia111ub/EduQ
+
+The application is protected by a private access code.
+Authorised users can obtain the access code from the project team.
 
 
