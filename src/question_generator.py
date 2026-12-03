@@ -1,3 +1,4 @@
+
 import json
 import random
 import logging
@@ -23,6 +24,18 @@ from src.rag_service import (
 MAX_GENERATION_ATTEMPTS = 3
 
 logger = logging.getLogger(__name__)
+
+
+def retrieval_schedule(num_questions: int) -> tuple[int, int, int]:
+    """Choose progressively larger context limits for retries."""
+
+    if num_questions <= 3:
+        return (5, 7, 8)
+
+    if num_questions <= 5:
+        return (8, 9, 10)
+
+    return (12, 14, 15)
 
 
 # ==================================================
@@ -121,13 +134,13 @@ def retrieve_question_context(
     embeddings,
     subject: str,
     difficulty: str,
-    topic: str = ""
+    topic: str = "",
+    top_k: int = 5
 ) -> list[dict]:
 
     """Retrieve relevant educational content."""
 
     if difficulty not in DIFFICULTY_LEVELS:
-
         raise ValueError("Invalid difficulty level.")
 
     subject_guideline = SUBJECT_GUIDELINES.get(
@@ -146,13 +159,13 @@ def retrieve_question_context(
     )
 
     if topic.strip():
-
         query += f" Focus topic: {topic.strip()}."
 
     return retrieve_relevant_chunks(
         query=query,
         chunks=chunks,
-        document_embeddings=embeddings
+        document_embeddings=embeddings,
+        top_k=top_k
     )
 
 
@@ -171,17 +184,14 @@ def validate_questions(
     """Validate generated MCQs and supporting evidence."""
 
     if not isinstance(questions, list):
-
         raise ValueError(
             "Invalid question response format."
         )
 
     if existing_questions is None:
-
         existing_questions = []
 
     if rejection_reasons is None:
-
         rejection_reasons = Counter()
 
     source_map = {
@@ -201,9 +211,7 @@ def validate_questions(
 
         # Validate response structure
         if not isinstance(item, dict):
-
             rejection_reasons["Invalid question structure"] += 1
-
             continue
 
         question = item.get("question")
@@ -224,16 +232,12 @@ def validate_questions(
             isinstance(value, str) and value.strip()
             for value in text_fields
         ):
-
             rejection_reasons["Missing text fields"] += 1
-
             continue
 
         # Validate option count
         if not isinstance(options, list) or len(options) != 4:
-
             rejection_reasons["Invalid option count"] += 1
-
             continue
 
         # Validate option content
@@ -241,9 +245,7 @@ def validate_questions(
             isinstance(option, str) and option.strip()
             for option in options
         ):
-
             rejection_reasons["Invalid option content"] += 1
-
             continue
 
         options = [
@@ -256,9 +258,7 @@ def validate_questions(
             normalise_text(option)
             for option in options
         }) != 4:
-
             rejection_reasons["Duplicate answer options"] += 1
-
             continue
 
         # Validate correct answer index
@@ -266,9 +266,7 @@ def validate_questions(
             type(correct_index) is not int
             or not 0 <= correct_index <= 3
         ):
-
             rejection_reasons["Invalid correct answer index"] += 1
-
             continue
 
         # Validate source chunk ID
@@ -276,9 +274,7 @@ def validate_questions(
             type(source_chunk_id) is not int
             or source_chunk_id not in source_map
         ):
-
             rejection_reasons["Invalid source chunk ID"] += 1
-
             continue
 
         # Verify evidence against original retrieved text
@@ -289,18 +285,14 @@ def validate_questions(
         evidence_text = normalise_text(evidence)
 
         if evidence_text not in source_text:
-
             rejection_reasons["Evidence quotation mismatch"] += 1
-
             continue
 
         # Prevent duplicate questions
         question_key = normalise_text(question)
 
         if question_key in seen_questions:
-
             rejection_reasons["Duplicate question"] += 1
-
             continue
 
         seen_questions.add(question_key)
@@ -322,7 +314,6 @@ def validate_questions(
         })
 
         if len(valid_questions) >= num_questions:
-
             break
 
     return valid_questions
@@ -339,7 +330,6 @@ def balance_answer_positions(
     """Distribute correct answers across option positions."""
 
     if not questions:
-
         return questions
 
     rng = random.SystemRandom()
@@ -484,7 +474,7 @@ The correct_index must be an integer from 0 to 3.
 
 
 # ==================================================
-# 9. QUESTION GENERATION WITH LIMITED RETRIES
+# 9. QUESTION GENERATION WITH ADAPTIVE RETRIEVAL
 # ==================================================
 
 def generate_questions(
@@ -496,38 +486,37 @@ def generate_questions(
     topic: str = ""
 ) -> list[dict]:
 
-    """Generate, validate and replenish educational MCQs."""
+    """
+    Generate, validate and replenish educational MCQs.
+
+    Rank relevant chunks once and progressively expand
+    the supplied context during generation retries.
+    """
 
     if not MIN_QUESTIONS <= num_questions <= MAX_QUESTIONS:
-
         raise ValueError("Invalid number of questions.")
 
     if difficulty not in DIFFICULTY_LEVELS:
-
         raise ValueError("Invalid difficulty level.")
 
-    # Retrieve context only once to avoid repeated
-    # embedding API calls during replenishment.
-    retrieved_chunks = retrieve_question_context(
+    # Select retrieval limits based on requested questions
+    schedule = retrieval_schedule(num_questions)
+
+    # Rank the maximum required number of chunks once.
+    # This avoids repeated query embedding API calls.
+    ranked_chunks = retrieve_question_context(
         chunks=chunks,
         embeddings=embeddings,
         subject=subject,
         difficulty=difficulty,
-        topic=topic
+        topic=topic,
+        top_k=max(schedule)
     )
 
-    if not retrieved_chunks:
-
+    if not ranked_chunks:
         raise ValueError(
             "No relevant educational content was retrieved."
         )
-
-    context = "\n\n".join(
-
-        f"[Chunk {item['chunk_id']}]\n{item['text']}"
-
-        for item in retrieved_chunks
-    )
 
     subject_guideline = SUBJECT_GUIDELINES.get(
         subject,
@@ -548,6 +537,7 @@ def generate_questions(
 
     attempts_used = 0
 
+    # Initial generation diagnostics
     print("\n========== EduQ Question Generation ==========")
 
     print(f"Subject: {subject}")
@@ -556,7 +546,7 @@ def generate_questions(
 
     print(f"Requested questions: {num_questions}")
 
-    print(f"Retrieved chunks: {len(retrieved_chunks)}")
+    print(f"Ranked chunks available: {len(ranked_chunks)}")
 
     # Limited generation and replenishment attempts
     for attempt in range(
@@ -569,25 +559,31 @@ def generate_questions(
         )
 
         if remaining <= 0:
-
             break
 
         attempts_used = attempt
 
+        # Progressively expand the retrieved context
+        # without generating additional query embeddings.
+        retrieved_chunks = ranked_chunks[
+            :schedule[attempt - 1]
+        ]
+
+        context = "\n\n".join(
+            f"[Chunk {item['chunk_id']}]\n{item['text']}"
+            for item in retrieved_chunks
+        )
+
+        # Include accepted questions to reduce repetition
         existing_questions_text = "\n".join(
-
             f"- {item['question']}"
-
             for item in accepted_questions
-
         ) or "No previously accepted questions."
 
+        # Provide validation feedback to the model
         previous_feedback = "\n".join(
-
             f"- {reason}: {count}"
-
             for reason, count in total_rejection_reasons.items()
-
         ) or "No previous validation errors."
 
         user_prompt = f"""
@@ -614,6 +610,11 @@ Previous validation rejection reasons:
 
 Do not repeat previously accepted questions.
 
+Prefer relevant concepts not covered by those questions.
+
+When possible, select evidence first and build
+the question around it.
+
 Pay particular attention to exact evidence quotations
 and valid source chunk IDs.
 
@@ -635,6 +636,9 @@ Generate {remaining} new multiple-choice questions.
 
         print(f"Questions needed: {remaining}")
 
+        print(f"Retrieved chunks: {len(retrieved_chunks)}")
+
+        # Generate questions using the OpenAI API
         response = client.chat.completions.create(
 
             model=CHAT_MODEL,
@@ -697,6 +701,7 @@ Generate {remaining} new multiple-choice questions.
 
             continue
 
+        # Validate response structure
         if not isinstance(result, dict):
 
             total_rejection_reasons[
@@ -742,6 +747,7 @@ Generate {remaining} new multiple-choice questions.
             attempt_rejections
         )
 
+        # Display per-attempt diagnostics
         print(
             f"Generated this attempt: "
             f"{len(generated_questions)}"
@@ -765,9 +771,8 @@ Generate {remaining} new multiple-choice questions.
 
                 print(f"  - {reason}: {count}")
 
-        # Stop immediately when the requested count is met
+        # Stop immediately when requested count is met
         if len(accepted_questions) >= num_questions:
-
             break
 
     # Reject completely unsuccessful generation
@@ -785,9 +790,7 @@ Generate {remaining} new multiple-choice questions.
     )
 
     answer_distribution = Counter(
-
         chr(65 + question["correct_index"])
-
         for question in final_questions
     )
 
@@ -795,7 +798,7 @@ Generate {remaining} new multiple-choice questions.
         len(final_questions) / num_questions
     ) * 100
 
-    # Generation diagnostics
+    # Final generation diagnostics
     print("\n========== Generation Summary ==========")
 
     print(f"Requested questions: {num_questions}")
@@ -823,6 +826,7 @@ Generate {remaining} new multiple-choice questions.
 
     print("========================================\n")
 
+    # Warn when the requested question count is not met
     if len(final_questions) < num_questions:
 
         logger.warning(

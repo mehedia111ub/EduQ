@@ -2,7 +2,8 @@ import hashlib
 import json
 import time
 import math
-
+import os
+import hmac
 import streamlit as st
 
 from src.config import (
@@ -40,6 +41,42 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+# ==================================================
+# APPLICATION ACCESS CONTROL
+# ==================================================
+
+def require_access():
+    """Protect EduQ from unauthorised API usage."""
+    access_code = os.getenv("EDUQ_ACCESS_CODE", "")
+    if not access_code:
+        st.error("Application access code is not configured.")
+        st.stop()
+    if st.session_state.get("access_granted", False):
+        return
+    st.title("🎓 EduQ")
+    st.subheader("AI-Powered Learning and Assessment")
+    st.info("Please enter the access code to use EduQ.")
+    with st.form("eduq_access_form"):
+        entered_code = st.text_input(
+            "Access code",
+            type="password"
+        )
+        submitted = st.form_submit_button(
+            "Unlock EduQ",
+            width="stretch"
+        )
+    if submitted:
+        if hmac.compare_digest(
+            entered_code.encode("utf-8"),
+            access_code.encode("utf-8")
+        ):
+            st.session_state["access_granted"] = True
+            st.rerun()
+        else:
+            st.error("Incorrect access code.")
+    st.stop()
+require_access()
 
 
 # ==================================================
