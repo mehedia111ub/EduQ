@@ -28,8 +28,22 @@ CLASSIFIER_PATH = (
 )
 
 # Document processing configuration
-SUPPORTED_FILE_TYPES = ["pdf", "docx", "txt"]
+SUPPORTED_FILE_TYPES = ["pdf"]
+
+# Planned document formats for future implementation
+FUTURE_FILE_TYPES = [
+    "docx",
+    "txt",
+    "csv",
+    "html",
+    "xlsx",
+    "pptx",
+    "md",
+]
+
 MAX_FILE_SIZE_MB = 10
+MAX_DOCUMENTS = 5
+MAX_TOTAL_WORDS = 30000
 
 # RAG configuration
 CHUNK_SIZE = 300
@@ -46,4 +60,4 @@ DIFFICULTY_LEVELS = [
 ]
 
 MIN_QUESTIONS = 1
-MAX_QUESTIONS = 20
+MAX_QUESTIONS = 10

@@ -150,7 +150,7 @@ activemq-data/
 *.sage.py
 
 reports.txt
-
+images/
 
 # new one
 # Environment variables and secrets
